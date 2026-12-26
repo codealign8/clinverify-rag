@@ -1,0 +1,19 @@
+experiment:
+  name: "zeroshot_pubmedqa_baseline"
+  seed: 42
+
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"
+  load_in_4bit: true
+  compute_dtype: "float16"   # Optimal for Colab T4 / Kaggle P100
+  max_new_tokens: 128
+
+dataset:
+  hf_name: "qiaojin/PubMedQA"
+  subset: "pqa_labeled"
+  split: "train"
+  max_samples: 500           # Matches MIRAGE PubMedQA* test scale (set null for full 1000)
+
+output:
+  pred_path: "results/zeroshot_pubmedqa_preds.jsonl"
+  error_audit_path: "results/zeroshot_pubmedqa_errors.csv"
